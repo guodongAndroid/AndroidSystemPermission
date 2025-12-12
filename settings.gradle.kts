@@ -22,6 +22,9 @@ dependencyResolutionManagement {
         mavenCentral()
         mavenLocal()
         maven { setUrl("https://jitpack.io") }
+        maven {
+            url = uri("repo")
+        }
     }
 }
 

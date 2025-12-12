@@ -17,7 +17,7 @@ subprojects {
     plugins.withId("com.android.library") {
         apply(plugin = "com.vanniktech.maven.publish")
 
-        val version = "1.0.2-SNAPSHOT"
+        val version = "1.0.2"
 
         extensions.configure<LibraryAndroidComponentsExtension> {
             onVariants { variant ->

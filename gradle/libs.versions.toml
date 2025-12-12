@@ -12,10 +12,10 @@ versionName = "1.0.0"
 
 mavenPublish = "0.35.0"
 
-persmission = "1.0.1"
+persmission = "1.0.2"
 
 # https://central.sonatype.com/artifact/com.sunxiaodou.android/system-permission-aar-hikvision
-permissionAarHikvision = "1.0.0"
+permissionAarHikvision = "1.0.1"
 
 # region https://github.com/guodongAndroid/HiddenApi.git
 hidden-api-debug = "1.0.3-SNAPSHOT"
