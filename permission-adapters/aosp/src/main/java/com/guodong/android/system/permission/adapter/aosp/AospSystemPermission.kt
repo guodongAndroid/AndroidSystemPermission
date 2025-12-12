@@ -17,6 +17,7 @@ import androidx.annotation.Keep
 import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 import com.guodong.android.system.permission.adapter.aosp.android.adb.AdbCompat
+import com.guodong.android.system.permission.adapter.aosp.android.app.ProcessObserverWrapper
 import com.guodong.android.system.permission.adapter.aosp.android.ota.OTACompat
 import com.guodong.android.system.permission.adapter.aosp.android.runtime.RuntimePermissionCompat
 import com.guodong.android.system.permission.adapter.aosp.android.sntp.SntpClientCompat
@@ -24,6 +25,7 @@ import com.guodong.android.system.permission.api.IApplicationUserDataCleanObserv
 import com.guodong.android.system.permission.api.IOTAPackageInstallObserver
 import com.guodong.android.system.permission.api.IPackageDeleteObserver
 import com.guodong.android.system.permission.api.IPackageInstallObserver
+import com.guodong.android.system.permission.api.IProcessObserver
 import com.guodong.android.system.permission.api.ISystemPermission
 import com.guodong.android.system.permission.api.Vendor
 import com.guodong.android.system.permission.api.annotation.FactoryResetMode
@@ -46,6 +48,7 @@ import rikka.hidden.compat.UsbManagerApis
 import java.io.File
 import java.util.Calendar
 import java.util.TimeZone
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -60,6 +63,10 @@ open class AospSystemPermission : ISystemPermission {
         private const val TAG = "AospSystemPermission"
 
         private const val TEN_MINUTES_MS = 1_000 * 60 * 10
+    }
+
+    private val processObserverRegistry by lazy {
+        ConcurrentHashMap<IProcessObserver, ProcessObserverWrapper>()
     }
 
     protected lateinit var context: Context
@@ -517,5 +524,17 @@ open class AospSystemPermission : ISystemPermission {
     @RequiresApi(Build.VERSION_CODES.M)
     override fun isPowerSaveWhitelistApp(packageName: String): Boolean {
         return DeviceIdleControllerApis.isPowerSaveWhitelistAppNoThrow(packageName)
+    }
+
+    override fun registerProcessObserver(observer: IProcessObserver) {
+        val wrapper = ProcessObserverWrapper(context, observer)
+        ActivityManagerApis.registerProcessObserver(wrapper)
+        processObserverRegistry[observer] = wrapper
+    }
+
+    override fun unregisterProcessObserver(observer: IProcessObserver) {
+        processObserverRegistry.remove(observer)?.let {
+            ActivityManagerApis.unregisterProcessObserver(it)
+        }
     }
 }

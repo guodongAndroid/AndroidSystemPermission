@@ -13,6 +13,7 @@ import com.guodong.android.system.permission.app.activities.DeviceActivity
 import com.guodong.android.system.permission.app.activities.EthernetActivity
 import com.guodong.android.system.permission.app.activities.LauncherSettingsActivity
 import com.guodong.android.system.permission.app.activities.NtpActivity
+import com.guodong.android.system.permission.app.activities.ProcessObserverActivity
 import com.guodong.android.system.permission.app.activities.ScreenBrightnessActivity
 import com.guodong.android.system.permission.app.activities.ScreenRotationActivity
 import com.guodong.android.system.permission.app.activities.SystemBarActivity
@@ -63,5 +64,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         binding.btnSystemTime.setOnClickListener { SystemTimeActivity.start(this@MainActivity) }
         binding.btnApplicationManager.setOnClickListener { ApplicationManagerActivity.start(this@MainActivity) }
         binding.btnNtpTime.setOnClickListener { NtpActivity.start(this@MainActivity) }
+        binding.btnProcessObserver.setOnClickListener { ProcessObserverActivity.start(this@MainActivity) }
     }
 }

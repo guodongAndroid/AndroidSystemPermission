@@ -282,4 +282,12 @@ object SystemPermissionCompat : ISystemPermission {
     override fun isPowerSaveWhitelistApp(packageName: String): Boolean {
         return delegate.isPowerSaveWhitelistApp(packageName)
     }
+
+    override fun registerProcessObserver(observer: IProcessObserver) {
+        delegate.registerProcessObserver(observer)
+    }
+
+    override fun unregisterProcessObserver(observer: IProcessObserver) {
+        delegate.unregisterProcessObserver(observer)
+    }
 }

@@ -335,4 +335,14 @@ interface ISystemPermission {
      */
     @RequiresApi(Build.VERSION_CODES.M)
     fun isPowerSaveWhitelistApp(packageName: String): Boolean
+
+    /**
+     * 注册进程观察者
+     */
+    fun registerProcessObserver(observer: IProcessObserver)
+
+    /**
+     * 反注册进程观察者
+     */
+    fun unregisterProcessObserver(observer: IProcessObserver)
 }

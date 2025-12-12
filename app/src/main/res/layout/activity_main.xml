@@ -114,6 +114,11 @@
                 style="@style/PermissionItemBtnStyle"
                 android:text="@string/ntp_time" />
 
+            <Button
+                android:id="@+id/btn_process_observer"
+                style="@style/PermissionItemBtnStyle"
+                android:text="@string/process_observer" />
+
         </androidx.appcompat.widget.LinearLayoutCompat>
 
     </androidx.core.widget.NestedScrollView>

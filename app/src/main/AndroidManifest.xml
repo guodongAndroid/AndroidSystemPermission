@@ -64,7 +64,8 @@
         <activity android:name=".activities.SystemTimeActivity" />
         <activity android:name=".activities.ApplicationManagerActivity" />
         <activity android:name=".activities.ApplicationDetailActivity" />
-        <activity android:name="com.guodong.android.system.permission.app.activities.NtpActivity" />
+        <activity android:name=".activities.NtpActivity" />
+        <activity android:name=".activities.ProcessObserverActivity" />
     </application>
 
 </manifest>

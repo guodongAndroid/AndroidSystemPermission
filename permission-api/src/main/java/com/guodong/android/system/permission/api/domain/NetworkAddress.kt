@@ -8,7 +8,7 @@ import androidx.annotation.Keep
  */
 @Keep
 data class NetworkAddress(
-    @IpAssignment val ipAssignment: Int,
+    @param:IpAssignment val ipAssignment: Int,
     val address: String,
     val netmask: String,
     val gateway: String,

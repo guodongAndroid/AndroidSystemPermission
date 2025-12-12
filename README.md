@@ -77,6 +77,8 @@
 | `currentPackageName`                  | 获取当前包名                       |             | 1.0.0 - latest |      |
 | `currentProcessName`                  | 获取当前进程名                     |             | 1.0.0 - latest |      |
 | `currentApplication`                  | 获取当前 `Application`             |             | 1.0.0 - latest |      |
+| `registerProcessObserver`             | 注册进程观察者                     |             | 1.0.2 - latest |      |
+| `unregisterProcessObserver`           | 反注册进程观察者                   |             | 1.0.2 - latest |      |
 
 ## 集成
 
