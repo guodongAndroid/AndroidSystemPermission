@@ -40,9 +40,14 @@ class HikvisionSystemPermission : AospSystemPermission() {
 
         private const val ACTION_SHOW_NAVI_BAR = "android.systemui.SHOW_NAVI_BAR"
         private const val ACTION_HIDE_NAVI_BAR = "android.systemui.HIDE_NAVI_BAR"
+        private const val FLAG_NAVI_BAR = "persist.sys.NavigationBar"
+
+        private const val FLAG_SYSTEM_BAR_SHOW = "show"
+        private const val FLAG_SYSTEM_BAR_HIDE = "close"
 
         private const val ACTION_SHOW_STATUS_BAR = "android.systemui.SHOW_STATUS_BAR"
         private const val ACTION_HIDE_STATUS_BAR = "android.systemui.HIDE_STATUS_BAR"
+        private const val FLAG_STATUS_BAR = "persist.sys.StatusBar"
 
         private const val EMPTY_CHAR_SEQUENCE = ""
     }
@@ -196,6 +201,10 @@ class HikvisionSystemPermission : AospSystemPermission() {
     }
 
     override fun enableAdb(enable: Boolean) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            super.enableAdb(enable)
+        }
+
         system.setAdb(enable, object : IHikCallback<String>() {
             override fun onSuccess(data: String?) {
                 Log.d(TAG, "enableAdb($enable) onSuccess: $data")
@@ -220,6 +229,15 @@ class HikvisionSystemPermission : AospSystemPermission() {
     }
 
     override fun isSystemBarEnabled(): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val statusBar = SystemProperties.get(FLAG_STATUS_BAR, FLAG_SYSTEM_BAR_SHOW)
+            val isStatusBarEnable = statusBar == FLAG_SYSTEM_BAR_SHOW || statusBar != FLAG_SYSTEM_BAR_HIDE
+
+            val naviBar = SystemProperties.get(FLAG_NAVI_BAR, FLAG_SYSTEM_BAR_SHOW)
+            val isNaviBarEnable = naviBar == FLAG_SYSTEM_BAR_SHOW || naviBar != FLAG_SYSTEM_BAR_HIDE
+
+            return isStatusBarEnable && isNaviBarEnable
+        }
         return Settings.System.getInt(context.contentResolver, ACTION_SHOW_STATUS_BAR, 0) == 1
     }
 
