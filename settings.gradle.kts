@@ -25,6 +25,9 @@ dependencyResolutionManagement {
         maven {
             url = uri("repo")
         }
+        maven {
+            url = uri("permission-hidden-api/repo")
+        }
     }
 }
 

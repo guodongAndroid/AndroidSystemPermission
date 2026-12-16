@@ -1,12 +1,13 @@
 import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
+import com.vanniktech.maven.publish.SourcesJar
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 plugins {
     alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.refin) apply false
@@ -31,9 +32,9 @@ subprojects {
         extensions.configure<MavenPublishBaseExtension> {
             configure(
                 AndroidSingleVariantLibrary(
-                    "release",
-                    sourcesJar = true,
-                    publishJavadocJar = true
+                    javadocJar = JavadocJar.Javadoc(),
+                    sourcesJar = SourcesJar.Sources(),
+                    variant = if (version.contains("SNAPSHOT")) "debug" else "release",
                 )
             )
 

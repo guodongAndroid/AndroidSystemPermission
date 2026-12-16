@@ -1,16 +1,17 @@
 [versions]
-agp = "8.13.2"
+agp = "9.5.0"
 kotlin = "2.2.21"
 kotlinCoroutines = "1.10.2"
 coreKtx = "1.16.0"
 
-compileSdk = "36"
+compileSdk = "37"
+compileSdkMinor = "2"
 minSdk = "21"
 targetSdk = "36"
 versionCode = "1"
 versionName = "1.0.0"
 
-mavenPublish = "0.35.0"
+mavenPublish = "0.37.0"
 
 persmission = "1.0.2"
 
@@ -74,9 +75,9 @@ xstream = { module = "com.thoughtworks.xstream:xstream", version.ref = "xstream"
 
 file-picker = { group = "me.rosuh", name = "AndroidFilePicker", version.ref = "filePicker" }
 
-hidden-compat-debug = { group = "com.sunxiaodou.android", name = "compat", version.ref = "hidden-api-debug" }
+hidden-compat-debug = { group = "com.sunxiaodou.android", name = "hidden-compat", version.ref = "hidden-api-debug" }
 hidden-compat-release = { group = "com.sunxiaodou.android", name = "hidden-compat", version.ref = "hidden-api-release" }
-hidden-stub-debug = { group = "com.sunxiaodou.android", name = "stub", version.ref = "hidden-api-debug" }
+hidden-stub-debug = { group = "com.sunxiaodou.android", name = "hidden-stub", version.ref = "hidden-api-debug" }
 hidden-stub-release = { group = "com.sunxiaodou.android", name = "hidden-stub", version.ref = "hidden-api-release" }
 refine-runtime = { group = "dev.rikka.tools.refine", name = "runtime", version.ref = "refine" }
 refine-annotation = { group = "dev.rikka.tools.refine", name = "annotation", version.ref = "refine" }
