@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.IPackageDataObserver
+import android.content.pm.PackageManagerHidden
 import android.graphics.Bitmap
 import android.hardware.usb.UsbDevice
 import android.net.ConnectivityManager
@@ -439,7 +440,10 @@ open class AospSystemPermission : ISystemPermission {
     }
 
     override fun installPackage(apkFilePath: String, observer: IPackageInstallObserver) {
-        PackageInstallerApis.installPackageNoThrow(apkFilePath) { packageName, isSuccessful, status, message, extras ->
+        PackageInstallerApis.installPackageNoThrow(
+            apkFilePath,
+            PackageManagerHidden.INSTALL_DONT_KILL_APP
+        ) { packageName, isSuccessful, status, message, extras ->
             observer.onPackageInstalled(
                 packageName,
                 isSuccessful,
@@ -451,7 +455,7 @@ open class AospSystemPermission : ISystemPermission {
     }
 
     override fun uninstallPackage(packageName: String, observer: IPackageDeleteObserver) {
-        PackageInstallerApis.uninstallPackageNoThrow(packageName) { observerPackageName, isSuccessful, status, message, extras ->
+        PackageInstallerApis.uninstallPackageNoThrow(packageName, 0) { observerPackageName, isSuccessful, status, message, extras ->
             observer.onPackageDeleted(observerPackageName, isSuccessful, status, message, extras)
         }
     }
