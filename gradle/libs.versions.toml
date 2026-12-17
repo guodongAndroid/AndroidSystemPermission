@@ -75,9 +75,9 @@ xstream = { module = "com.thoughtworks.xstream:xstream", version.ref = "xstream"
 
 file-picker = { group = "me.rosuh", name = "AndroidFilePicker", version.ref = "filePicker" }
 
-hidden-compat-debug = { group = "com.sunxiaodou.android", name = "hidden-compat", version.ref = "hidden-api-debug" }
+hidden-compat-debug = { group = "com.sunxiaodou.android", name = "compat", version.ref = "hidden-api-debug" }
 hidden-compat-release = { group = "com.sunxiaodou.android", name = "hidden-compat", version.ref = "hidden-api-release" }
-hidden-stub-debug = { group = "com.sunxiaodou.android", name = "hidden-stub", version.ref = "hidden-api-debug" }
+hidden-stub-debug = { group = "com.sunxiaodou.android", name = "stub", version.ref = "hidden-api-debug" }
 hidden-stub-release = { group = "com.sunxiaodou.android", name = "hidden-stub", version.ref = "hidden-api-release" }
 refine-runtime = { group = "dev.rikka.tools.refine", name = "runtime", version.ref = "refine" }
 refine-annotation = { group = "dev.rikka.tools.refine", name = "annotation", version.ref = "refine" }
