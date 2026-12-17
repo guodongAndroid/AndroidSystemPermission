@@ -50,6 +50,10 @@
         tools:ignore="ProtectedPermissions" />
 
     <uses-permission
+        android:name="android.permission.MANAGE_DEFAULT_APPLICATIONS"
+        tools:ignore="ProtectedPermissions" />
+
+    <uses-permission
         android:name="android.permission.CLEAR_APP_USER_DATA"
         tools:ignore="ProtectedPermissions" />
 
