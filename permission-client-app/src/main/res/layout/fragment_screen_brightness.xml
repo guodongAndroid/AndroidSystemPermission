@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvBrightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="亮度：50%"
+            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderBrightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="1"
+            android:value="50"
+            android:valueFrom="1"
+            android:valueTo="100"
+            app:labelBehavior="floating" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScreenOffAndOn"
+            android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="息屏，10 秒后恢复亮度" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSetBrightness"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="设置当前亮度" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGetBrightness"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="读取亮度" />
+        </LinearLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchAutoBrightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="自动亮度开关" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchDarkUi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="深色模式开关" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchNeverOff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="屏幕常亮开关" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScreenOn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="亮屏" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScreenOff"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="息屏" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReadBrightness"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="读取全部亮度状态" />
+
+        <include
+            android:id="@+id/pageLog"
+            layout="@layout/view_page_log" />
+    </LinearLayout>
+
+</ScrollView>

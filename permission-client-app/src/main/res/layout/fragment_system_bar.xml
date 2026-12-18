@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchSystemBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="状态栏和导航栏开关" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReadSystemBar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="读取系统栏状态" />
+
+        <include
+            android:id="@+id/pageLog"
+            layout="@layout/view_page_log" />
+    </LinearLayout>
+
+</ScrollView>

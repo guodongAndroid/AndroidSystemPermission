@@ -1,0 +1,4 @@
+-keep class com.guodong.android.system.permission.client.SystemPermissionClient { public *; }
+-keep enum com.guodong.android.system.permission.client.SystemPermissionServer { *; }
+-keep class com.guodong.android.system.permission.client.SystemPermissionConnectionState$* { *; }
+-keep class com.guodong.android.system.permission.client.SystemPermission*Exception { *; }

@@ -32,8 +32,11 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "AndroidSystemPermissionApp"
-include(":app")
+include(":permission-server-app")
 include(":permission-api")
+include(":permission-aidl")
+include(":permission-client")
+include(":permission-client-app")
 include(":permission-aars:hikvision")
 include(":permission-adapters:hikvision")
 include(":permission-adapters:dwin")

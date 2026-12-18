@@ -44,12 +44,14 @@ subprojects {
             val groupId = "com.sunxiaodou.android"
 
             val parent = parent
-            val artifactIdSuffix = if (name.endsWith("api")) {
-                "api"
-            } else if (parent != null && parent.name.endsWith("adapters")) {
-                "adapter-$name"
-            } else {
-                throw IllegalArgumentException("Unknown project($name), and parent(${parent?.name})")
+            val artifactIdSuffix = when {
+                name == "permission-api" -> "api"
+                name == "permission-aidl" -> "aidl"
+                name == "permission-client" -> "client"
+                parent != null && parent.name.endsWith("adapters") -> "adapter-$name"
+                else -> throw IllegalArgumentException(
+                    "Unknown project($name), and parent(${parent?.name})"
+                )
             }
             val artifactId = "system-permission-$artifactIdSuffix"
 
